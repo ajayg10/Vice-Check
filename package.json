@@ -1,0 +1,27 @@
+{
+  "name": "flagsmith-vice-quiz",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vice Check: a GTA 6 fan personality quiz that runs a real A/B/C test on its share button with Flagsmith Experimentation.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "simulate": "node scripts/simulate.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@flagsmith/flagsmith": "^12.6.0",
+    "next": "15.5.29",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.7"
+  }
+}

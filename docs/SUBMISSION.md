@@ -30,7 +30,7 @@ is broken and a good idea "loses". So we built Experiment Receipts, a framework-
 **Links:**
 - Live app: _URL_
 - Live receipt: _URL_/results
-- Repo: _URL_
+- Repo: https://github.com/ajayg10/flagsmith-experiment-receipts
 - Demo video: _URL_
 
 **Built with:** Next.js, Flagsmith JS SDK 12.6 (Experimentation events), Flagsmith Management API, Upstash Redis,

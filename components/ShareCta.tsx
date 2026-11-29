@@ -85,10 +85,10 @@ export default function ShareCta({ character, variant, tracked }: { character: C
 
   if (variant === "tag_friend") {
     return (
-      <div className="card share">
+      <div className={`card share share--${variant}`}>
         <h3>Tag a friend who&apos;s 100% {character.name} 👀</h3>
         <p className="sub">Send it to them. Bet they get the same result.</p>
-        <button className="btn block" style={{ marginBottom: 10 }} onClick={() => void nativeShare(false)}>
+        <button className="btn block share-main" onClick={() => void nativeShare(false)}>
           Send the challenge
         </button>
         {buttons}
@@ -99,18 +99,17 @@ export default function ShareCta({ character, variant, tracked }: { character: C
 
   if (variant === "ready_card") {
     return (
-      <div className="card share">
+      <div className={`card share share--${variant}`}>
         <h3>Your card is ready</h3>
         <p className="sub">Sized for your story. One tap and it&apos;s out.</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="share-card-img" src={cardSrc} alt={`Vice Check result card: ${character.name}`} />
-        <button className="btn block" style={{ marginBottom: 10 }} onClick={() => void nativeShare(true)}>
+        <button className="btn block share-main" onClick={() => void nativeShare(true)}>
           Share my card
         </button>
         {buttons}
         <a
-          className="small"
-          style={{ display: "inline-block", marginTop: 10 }}
+          className="small share-download"
           href={storySrc}
           download={`vice-check-${character.id}.png`}
           onClick={() => conversion("download")}
@@ -123,10 +122,10 @@ export default function ShareCta({ character, variant, tracked }: { character: C
   }
 
   return (
-    <div className="card share">
+    <div className={`card share share--${variant}`}>
       <h3>Share your result</h3>
       <p className="sub">Let people know.</p>
-      <button className="btn block" style={{ marginBottom: 10 }} onClick={() => void nativeShare(false)}>
+      <button className="btn block share-main" onClick={() => void nativeShare(false)}>
         Share
       </button>
       {buttons}

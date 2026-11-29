@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReferralLogger from "@/components/ReferralLogger";
-import { ResultHero } from "@/components/ResultView";
+import { Backdrop, ResultHero } from "@/components/ResultView";
 import { CHARACTERS, isCharacterId } from "@/lib/characters";
+import { SLOTS } from "@/lib/images";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | undefined>> };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `I got ${c.name} on Vice Check`;
   return {
     title,
-    description: `${c.tagline}. Which GTA 6 type are you?`,
+    description: `${c.tagline}. Which GTA character are you?`,
     openGraph: { title, description: c.tagline, images: [`/api/og?c=${id}`] },
     twitter: { card: "summary_large_image", title, images: [`/api/og?c=${id}`] },
   };
@@ -30,12 +31,15 @@ export default async function SharedResult({ params, searchParams }: Props) {
   const href = query.size ? `/?${query}` : "/";
 
   return (
-    <section>
+    <section className="screen screen--shared">
+      <Backdrop slot={SLOTS.passed} variant="passed" />
       <ReferralLogger refVariant={ref} from={from} />
-      <h1 className="logo">VICE CHECK</h1>
+      <h1 className="logo logo--small">
+        <span className="logo-line">Vice</span> <span className="logo-line">Check</span>
+      </h1>
       <p className="lead">Your friend took the quiz. This is what they got.</p>
       <ResultHero character={CHARACTERS[id]} kicker="Your friend is" />
-      <a className="btn block" href={href}>
+      <a className="btn block btn-start" href={href}>
         Which one are you? Take the quiz
       </a>
     </section>

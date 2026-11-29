@@ -29,7 +29,11 @@ const visitors = Number(args.visitors ?? 600);
 const [rA, rB, rC] = (args.rates ?? "0.12,0.18,0.15").split(",").map(Number);
 const rates = { control: rA, tag_friend: rB, ready_card: rC };
 const split = [["control", 0.34], ["tag_friend", 0.33], ["ready_card", 0.33]];
-const characters = ["jason", "lucia", "getaway", "influencer", "hustler", "gator"];
+const characters = [
+  "jason", "lucia", "getaway", "influencer", "hustler", "gator",
+  "cj", "bigsmoke", "sweet", "catalina", "tommy", "lance", "rosenberg",
+  "niko", "roman", "jacob", "michael", "franklin", "trevor", "lester",
+];
 const channels = { control: ["native", "whatsapp", "x", "copy"], tag_friend: ["native", "whatsapp", "x", "copy"], ready_card: ["card", "download", "whatsapp", "copy"] };
 const completion = 0.8;
 const referralPerShare = 0.6;

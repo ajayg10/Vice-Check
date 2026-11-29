@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CHARACTERS, CHARACTER_IDS } from "@/lib/characters";
+import { CHARACTERS, CHARACTER_IDS, GAMES } from "@/lib/characters";
 import { CHANNEL_LABELS, SHARE_CHANNELS, VARIANTS, VARIANT_LABELS, type Variant } from "@/lib/experiment";
 import type { Receipt } from "@/lib/receipt";
 import DailyChart, { SERIES_VAR, SHORT } from "./DailyChart";
@@ -246,7 +246,7 @@ export default function ResultsDashboard() {
           <div key={id} style={{ marginBottom: 10 }}>
             <div className="kv" style={{ borderBottom: 0, padding: 0 }}>
               <span>
-                {CHARACTERS[id].emoji} {CHARACTERS[id].name}
+                {CHARACTERS[id].emoji} {CHARACTERS[id].name} <span className="small">· {GAMES[CHARACTERS[id].game].badge}</span>
               </span>
               <span>{data.counts.characters[id]}</span>
             </div>

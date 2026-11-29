@@ -6,8 +6,8 @@
 
 This repo has two parts:
 
-1. **Vice Check**: a one-minute, fan-made GTA 6 personality quiz ("Which GTA 6 type are you?"). Real people use it,
-   and it runs a real three-way experiment with Flagsmith on the most important button in the app: **Share**.
+1. **Vice Check**: a one-minute, fan-made GTA personality quiz ("Which GTA character are you?"): 12 questions,
+   20 characters from San Andreas to GTA 6, styled like a game menu. Real people use it, and it runs a real three-way experiment with Flagsmith on the most important button in the app: **Share**.
 2. **Experiment Receipts** (`receipts/`): a small, reusable kit that turns any Flagsmith experiment into a public
    **receipt**: the plan written before launch (and proof it wasn't edited), the raw numbers, the math, automatic
    safety checks that can stop a broken test through the Flagsmith API, and a log of every decision with who made it.
@@ -97,7 +97,7 @@ flowchart LR
 
 1. A visitor opens the quiz. The app creates an anonymous ID in the browser and **identifies** them in Flagsmith,
    with traits `device`, `referred`, `source` (no personal data).
-2. They answer 8 questions. When the result screen appears, the app asks Flagsmith for the `share_cta` flag with
+2. They answer 12 questions. When the result screen appears, the app asks Flagsmith for the `share_cta` flag with
    `getExperimentFlag`. Flagsmith picks A, B or C and records the **exposure**.
 3. If they press any share action, the app sends `trackEvent('share_clicked')` to Flagsmith (and flushes immediately,
    because sharing often opens another app).
@@ -162,6 +162,33 @@ is published in the log. Once the plan is locked, the data can no longer be rese
 - **Open-source projects and indie makers** who want to show users honestly why something changed.
 - **Students and teams learning experimentation:** a small, readable, tested example of a complete experiment, from
   hypothesis to shipped winner.
+
+## The quiz and the UI
+
+- **20 characters** in `lib/characters.ts`, each with a `game` (`SA`, `VC`, `IV`, `V`, `VI`), tagline, description,
+  traits, emoji and a two-colour gradient. The original six GTA 6 IDs are unchanged, so old `/r/[id]` links and analytics
+  still work. New IDs are only ever added, never renamed (they're keys in the Redis character hash).
+- **12 questions × 4 answers** in `lib/questions.ts`; each answer scores 2–4 characters. Highest total wins, ties go by
+  character order. `npm run balance` prints how often each character wins over 1M random answer sets
+  (currently 4.1%–6.3% each; an even split is 5%).
+- **Screens:** title screen with a character-select roster → short skippable loading screen with a tip → "mission"
+  questions (keys 1–4, or arrows + Enter) → MISSION PASSED result card → the share area being tested.
+- **Design tokens** (colours, fonts, shadows, skew) are CSS variables at the top of `app/globals.css`. Fonts load with
+  `next/font` (Anton, Barlow Condensed, Inter). Motion is CSS only and switches off with `prefers-reduced-motion`.
+
+**Images (optional).** Everything has a CSS fallback. Drop files into `public/images` and they're used automatically
+(the file list is read at build / dev-server start, so restart `npm run dev` after adding one). Any of `.jpg`, `.png`,
+`.webp` works; the OG card only uses `.png`/`.jpg` portraits.
+
+| Path | Size | Used for |
+|---|---|---|
+| `public/images/bg/title.jpg` | 1920×1080 | Title screen |
+| `public/images/bg/quiz.jpg` | 1920×1080 | Question screens |
+| `public/images/bg/passed.jpg` | 1920×1080 | Result + shared-result page |
+| `public/images/loading/{sa,vc,iv,v,vi}.jpg` | 1920×1080 | Loading screen, one per game |
+| `public/images/characters/<id>.png` | 800×1000 | Roster tile, result card, OG card |
+
+Ready-to-paste generation prompts for every slot: [`docs/IMAGE_PROMPTS.md`](docs/IMAGE_PROMPTS.md).
 
 ## Run it locally
 
@@ -244,6 +271,8 @@ Step-by-step launch list: [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)
 | Path | What it does |
 |---|---|
 | `receipts/` | **The reusable kit**: stats, guardrails, decision, fingerprint, Flagsmith Admin API client |
+| `lib/characters.ts`, `lib/questions.ts` | The 20 characters and 12 questions; `scoreAnswers()` |
+| `lib/images.ts` | Optional art in `public/images`, with CSS fallbacks |
 | `lib/experiment.ts` | This experiment: flags, versions, events, the pre-registration (`RECEIPT`) |
 | `lib/flagsmith.ts` | SDK init, identify + traits, kill switch → ship → experiment, `trackEvent` |
 | `lib/receipt.ts` | Builds the receipt from the event store; runs guardrails |
@@ -252,12 +281,13 @@ Step-by-step launch list: [`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md)
 | `components/ResultsDashboard.tsx`, `ReceiptParts.tsx`, `DailyChart.tsx` | The receipt page |
 | `components/ControlPanel.tsx` | The control room |
 | `scripts/simulate.mjs` | Local-only traffic simulator |
+| `scripts/balance.ts` | Dev-only: win rate per character over random answer sets |
 | `docs/` | Launch checklist, demo script, experiment report, submission text |
 
 ## Tests
 
 ```bash
-npm test           # 29 tests: quiz scoring, stats and exact chi-square p-values, guardrails, decision rule,
+npm test           # 30 tests: quiz scoring, stats and exact chi-square p-values, guardrails, decision rule,
                    # fingerprint, Flagsmith Admin API calls (mocked, classic and versioned environments)
 npm run typecheck
 ```

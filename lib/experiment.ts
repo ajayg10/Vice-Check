@@ -79,7 +79,7 @@ export const RECEIPT: ReceiptConfig = {
     population: "Every visitor who finishes the quiz, identified by an anonymous ID kept in their browser. Flagsmith splits them 34/33/33.",
     decisionRule:
       "Ship the challenger with the highest probability to beat control if it is at least 90%, every version has at least 30 visitors, its referred visits per visitor are not lower than control's, and no guardrail has tripped. Otherwise keep control.",
-    window: { start: "2026-11-29T01:00:00+05:30", end: "2026-11-29T16:00:00+05:30" },
+    window: { start: "2026-11-29T01:00:00+05:30", end: "2026-11-30T16:00:00+05:30" },
   },
   decision: { minProbBeatControl: 0.9, minExposedPerVariant: 30, secondaryMustNotDrop: true },
   guardrails: {

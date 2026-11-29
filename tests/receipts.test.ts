@@ -5,8 +5,9 @@ import { evaluateGuardrails } from "@/receipts/guardrails";
 import { fingerprint, stableStringify } from "@/receipts/hash";
 import { computeStats } from "@/receipts/stats";
 
-const DURING = new Date("2026-11-28T10:00:00+05:30");
-const AFTER = new Date("2026-11-30T10:00:00+05:30");
+// Derived from the plan so the tests keep working if the window moves.
+const DURING = new Date(new Date(RECEIPT.preRegistration.window.start).getTime() + 60 * 60 * 1000);
+const AFTER = new Date(new Date(RECEIPT.preRegistration.window.end).getTime() + 24 * 60 * 60 * 1000);
 
 function receipt(data: Record<string, [exposed: number, converted: number, secondary?: number]>, now = DURING) {
   const stats = computeStats(

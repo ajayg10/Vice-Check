@@ -2,6 +2,11 @@
   "name": "flagsmith-vice-quiz",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajayg10/flagsmith-experiment-receipts.git"
+  },
   "description": "Vice Check: a GTA 6 fan personality quiz that runs a real A/B/C test on its share button with Flagsmith Experimentation.",
   "scripts": {
     "dev": "next dev",
